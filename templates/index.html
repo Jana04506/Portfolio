@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Janarthanan | Portfolio
+    </title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#020617;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* NAVBAR */
+
+        nav{
+
+            width:100%;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            padding:20px 10%;
+
+            position:fixed;
+
+            top:0;
+
+            z-index:1000;
+
+            background:rgba(2,6,23,0.85);
+
+            backdrop-filter:blur(10px);
+
+            border-bottom:
+            1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo{
+
+            font-size:30px;
+
+            font-weight:700;
+
+            color:white;
+        }
+
+        nav ul{
+
+            display:flex;
+
+            gap:30px;
+
+            list-style:none;
+        }
+
+        nav a{
+
+            color:white;
+
+            text-decoration:none;
+
+            transition:0.3s;
+        }
+
+        nav a:hover{
+
+            color:#38bdf8;
+        }
+
+        /* HERO */
+
+        .hero{
+
+            height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            text-align:center;
+
+            padding:20px;
+
+            background:
+            radial-gradient(circle at top,
+            rgba(56,189,248,0.18),
+            transparent 40%);
+        }
+
+        .hero-content h3{
+
+            font-size:28px;
+
+            color:#cbd5e1;
+        }
+
+        .hero-content h1{
+
+            font-size:90px;
+
+            margin:20px 0;
+
+            color:white;
+        }
+
+        .hero-content h2{
+
+            font-size:40px;
+
+            color:#38bdf8;
+
+            margin-bottom:25px;
+        }
+
+        .hero-content p{
+
+            max-width:750px;
+
+            line-height:1.9;
+
+            color:#cbd5e1;
+
+            margin:auto;
+
+            font-size:18px;
+        }
+
+        /* BUTTONS */
+
+        .hero-buttons{
+
+            margin-top:40px;
+
+            display:flex;
+
+            justify-content:center;
+
+            gap:20px;
+
+            flex-wrap:wrap;
+        }
+
+        .btn{
+
+            padding:16px 40px;
+
+            border-radius:50px;
+
+            background:#38bdf8;
+
+            color:#020617;
+
+            text-decoration:none;
+
+            font-weight:600;
+
+            transition:0.4s;
+
+            box-shadow:
+            0 0 10px #38bdf8,
+            0 0 20px #38bdf8;
+        }
+
+        .btn:hover{
+
+            transform:translateY(-5px);
+
+            box-shadow:
+            0 0 20px #38bdf8,
+            0 0 40px #38bdf8,
+            0 0 80px #38bdf8;
+        }
+
+        .secondary-btn{
+
+            background:transparent;
+
+            color:#38bdf8;
+
+            border:2px solid #38bdf8;
+        }
+
+        /* SECTION */
+
+        section{
+            padding:120px 10%;
+        }
+
+        .section-title{
+
+            text-align:center;
+
+            font-size:50px;
+
+            margin-bottom:60px;
+
+            color:#38bdf8;
+        }
+
+        /* CARD */
+
+        .card{
+
+            background:rgba(255,255,255,0.05);
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            backdrop-filter:blur(10px);
+
+            padding:40px;
+
+            border-radius:20px;
+
+            line-height:2;
+
+            text-align:center;
+
+            color:#cbd5e1;
+        }
+
+        /* SKILLS */
+
+        .skills-container{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(180px,1fr));
+
+            gap:25px;
+        }
+
+        .skill-card{
+
+            background:rgba(255,255,255,0.05);
+
+            padding:30px;
+
+            border-radius:20px;
+
+            text-align:center;
+
+            transition:0.4s;
+
+            border:1px solid rgba(255,255,255,0.1);
+        }
+
+        .skill-card:hover{
+
+            transform:translateY(-10px);
+
+            box-shadow:
+            0 0 20px rgba(56,189,248,0.6);
+        }
+
+        /* PROJECTS */
+
+        .projects-container{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(300px,1fr));
+
+            gap:30px;
+        }
+
+        .project-card{
+
+            background:rgba(255,255,255,0.05);
+
+            padding:35px;
+
+            border-radius:20px;
+
+            transition:0.4s;
+
+            border:1px solid rgba(255,255,255,0.1);
+        }
+
+        .project-card:hover{
+
+            transform:translateY(-10px);
+
+            box-shadow:
+            0 0 20px rgba(56,189,248,0.6);
+        }
+
+        .project-card h3{
+
+            color:#38bdf8;
+
+            margin-bottom:20px;
+        }
+
+        /* ACHIEVEMENTS */
+
+        .achievement-list{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(300px,1fr));
+
+            gap:25px;
+        }
+
+        .achievement{
+
+            background:rgba(255,255,255,0.05);
+
+            padding:30px;
+
+            border-radius:20px;
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            transition:0.4s;
+        }
+
+        .achievement:hover{
+
+            transform:translateY(-10px);
+
+            box-shadow:
+            0 0 20px rgba(56,189,248,0.6);
+        }
+
+        /* CONTACT */
+
+        form{
+
+            max-width:700px;
+
+            margin:auto;
+
+            display:flex;
+
+            flex-direction:column;
+
+            gap:25px;
+        }
+
+        input,
+        textarea{
+
+            padding:18px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:#0f172a;
+
+            color:white;
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            outline:none;
+        }
+
+        input:focus,
+        textarea:focus{
+
+            border:1px solid #38bdf8;
+
+            box-shadow:
+            0 0 15px rgba(56,189,248,0.5);
+        }
+
+        button{
+
+            padding:18px;
+
+            border:none;
+
+            border-radius:50px;
+
+            background:#38bdf8;
+
+            color:#020617;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.4s;
+
+            box-shadow:
+            0 0 10px #38bdf8,
+            0 0 20px #38bdf8;
+        }
+
+        button:hover{
+
+            transform:translateY(-5px);
+
+            box-shadow:
+            0 0 20px #38bdf8,
+            0 0 40px #38bdf8;
+        }
+
+        /* FOOTER */
+
+        footer{
+
+            text-align:center;
+
+            padding:40px;
+
+            background:#0f172a;
+        }
+
+        .social-links{
+
+            margin-top:20px;
+
+            display:flex;
+
+            justify-content:center;
+
+            gap:20px;
+        }
+
+        .social-links a{
+
+            color:#38bdf8;
+
+            text-decoration:none;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px){
+
+            nav{
+
+                flex-direction:column;
+
+                gap:20px;
+            }
+
+            .hero-content h1{
+                font-size:55px;
+            }
+
+            .hero-content h2{
+                font-size:25px;
+            }
+
+            section{
+                padding:100px 7%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+
+            Janarthanan
+
+        </div>
+
+        <ul>
+
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#about">About</a></li>
+
+            <li><a href="#skills">Skills</a></li>
+
+            <li><a href="#projects">Projects</a></li>
+
+            <li><a href="#achievements">Achievements</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h3>Hello, I'm</h3>
+
+            <h1>Janarthanan S</h1>
+
+            <h2>
+
+                Cyber Security &
+                Full Stack Developer
+
+            </h2>
+
+            <p>
+
+                Passionate about Full Stack Development,
+                Cyber Security and Building
+                Modern Real-World Applications.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#projects" class="btn">
+
+                    View Projects
+
+                </a>
+
+                <a href="#contact"
+                   class="btn secondary-btn">
+
+                    Contact Me
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <h2 class="section-title">
+
+            About Me
+
+        </h2>
+
+        <div class="card">
+
+            <p>
+
+                I am currently pursuing
+                B.E CSE (Cyber Security)
+                at KGISL Institute of Technology.
+
+                Passionate about building secure,
+                scalable and modern web applications.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <h2 class="section-title">
+
+            Skills
+
+        </h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">Python</div>
+
+            <div class="skill-card">Flask</div>
+
+            <div class="skill-card">HTML</div>
+
+            <div class="skill-card">CSS</div>
+
+            <div class="skill-card">JavaScript</div>
+
+            <div class="skill-card">Cyber Security</div>
+
+            <div class="skill-card">SQLite</div>
+
+            <div class="skill-card">GitHub</div>
+
+            <div class="skill-card">Cloud</div>
+
+            <div class="skill-card">DevOps</div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <h2 class="section-title">
+
+            Projects
+
+        </h2>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+
+                <h3>ID Masking Web App</h3>
+
+                <p>
+
+                    Flask-based application to detect
+                    and mask sensitive data using OCR.
+
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>URL Checker</h3>
+
+                <p>
+
+                    Detects malicious and phishing URLs
+                    for better cyber security.
+
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>Stock Analyzer</h3>
+
+                <p>
+
+                    Visualizes stock market data
+                    using Python and Flask.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+
+    <section id="achievements">
+
+        <h2 class="section-title">
+
+            Achievements
+
+        </h2>
+
+        <div class="achievement-list">
+
+            <div class="achievement">
+
+                Participated in SIH Hackathon
+
+            </div>
+
+            <div class="achievement">
+
+                Built Multiple Flask Projects
+
+            </div>
+
+            <div class="achievement">
+
+                Hands-on Cyber Security Knowledge
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2 class="section-title">
+
+            Contact Me
+
+        </h2>
+
+        <form action="/contact" method="POST">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Enter Your Name"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter Your Email"
+                   required>
+
+            <textarea name="message"
+                      rows="7"
+                      placeholder="Enter Your Message"></textarea>
+
+            <button type="submit">
+
+                Send Message
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Janarthanan S |
+            Full Stack Developer
+
+        </p>
+
+        <div class="social-links">
+
+            <a href="https://github.com/Jana04506"
+               target="_blank">
+
+                GitHub
+
+            </a>
+
+            <a href="https://www.linkedin.com/in/janarthanan-s-50168332b"
+               target="_blank">
+
+                LinkedIn
+
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
